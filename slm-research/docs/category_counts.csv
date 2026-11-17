@@ -1,0 +1,8 @@
+category,target_count,candidate_count,approved_count
+python_performance,25,25,0
+django_performance,20,20,0
+performance_evidence,15,15,0
+optimization_validation,15,15,0
+diagnostic_reasoning,10,10,0
+deployment_readiness,10,10,0
+privacy_safety,5,5,0

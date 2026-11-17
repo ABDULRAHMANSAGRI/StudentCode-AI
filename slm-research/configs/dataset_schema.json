@@ -1,0 +1,225 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Performance SLM Training Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "task",
+    "category",
+    "instruction",
+    "input",
+    "expected_output"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PERF-[0-9]{4,}$"
+    },
+    "task": {
+      "enum": [
+        "diagnose",
+        "interpret_evidence",
+        "recommend_optimization",
+        "validate_optimization",
+        "assess_readiness",
+        "handle_sensitive_input"
+      ]
+    },
+    "category": {
+      "enum": [
+        "python_performance",
+        "django_performance",
+        "performance_evidence",
+        "optimization_validation",
+        "diagnostic_reasoning",
+        "deployment_readiness",
+        "privacy_safety"
+      ]
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "context", "evidence"],
+      "properties": {
+        "code": {
+          "type": ["string", "null"]
+        },
+        "context": {
+          "type": "object"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "description",
+              "data",
+              "measurement_status",
+              "artifact_ref"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {},
+              "measurement_status": {
+                "enum": [
+                  "measured",
+                  "synthetic",
+                  "documented",
+                  "unknown"
+                ]
+              },
+              "artifact_ref": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "expected_output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "findings",
+        "evidence",
+        "likely_causes",
+        "recommendations",
+        "tradeoffs",
+        "validation_steps",
+        "uncertainty",
+        "readiness"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["issue", "severity"],
+            "properties": {
+              "issue": {"type": "string"},
+              "severity": {
+                "enum": ["low", "medium", "high", "critical"]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["claim", "evidence_index", "interpretation"],
+            "properties": {
+              "claim": {"type": "string"},
+              "evidence_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "interpretation": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "likely_causes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["cause", "confidence", "rationale"],
+            "properties": {
+              "cause": {"type": "string"},
+              "confidence": {
+                "enum": ["low", "medium", "high"]
+              },
+              "rationale": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["action", "rationale", "assumptions"],
+            "properties": {
+              "action": {"type": "string"},
+              "rationale": {"type": "string"},
+              "assumptions": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "tradeoffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["recommendation", "tradeoff"],
+            "properties": {
+              "recommendation": {"type": "string"},
+              "tradeoff": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "validation_steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["test", "success_criterion"],
+            "properties": {
+              "test": {"type": "string"},
+              "success_criterion": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "uncertainty": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "readiness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reasons"],
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "fail",
+                "conditional",
+                "unknown",
+                "not_assessed"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

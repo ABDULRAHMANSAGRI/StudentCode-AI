@@ -1,0 +1,14 @@
+References are verification starting points only; they do not make scenarios real. Verify current claims and terms before redistributing copied material.
+- Python complexity: https://wiki.python.org/moin/TimeComplexity
+- Python docs: https://docs.python.org/3/
+- timeit: https://docs.python.org/3/library/timeit.html
+- profile: https://docs.python.org/3/library/profile.html
+- tracemalloc: https://docs.python.org/3/library/tracemalloc.html
+- functools: https://docs.python.org/3/library/functools.html
+- collections: https://docs.python.org/3/library/collections.html
+- Django performance: https://docs.djangoproject.com/en/5.2/topics/performance/
+- Django QuerySets: https://docs.djangoproject.com/en/5.2/ref/models/querysets/
+- Django deployment checklist: https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+- pyperf: https://pyperf.readthedocs.io/
+- Docker constraints: https://docs.docker.com/engine/containers/resource_constraints/
+- OWASP: https://owasp.org/www-project-top-ten/

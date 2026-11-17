@@ -1,0 +1,57 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# Model weights
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+checkpoints/
+models/
+
+# Profiling and generated files
+*.prof
+*.pstats
+*.sqlite3
+*.db
+
+# Frontend
+node_modules/
+dist/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# Research intermediate data
+slm-research/data/raw/
+slm-research/data/downloads/
+slm-research/data/staging/
+
+
+# Generated backend test outputs and reports
+backend/*.pdf
+backend/evaluation_test_01.txt
+backend/model_snippet_test_results.json

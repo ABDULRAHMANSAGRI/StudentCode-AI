@@ -1,0 +1,1 @@
+All candidates are unassigned. Split only after approval. Group related/near-duplicate cases by root cause so they stay in one split. Keep test cases held out from tuning and verify no IDs cross splits.

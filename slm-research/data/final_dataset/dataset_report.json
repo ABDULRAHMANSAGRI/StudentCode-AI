@@ -1,0 +1,21 @@
+{
+  "input_counts_by_track": {
+    "existing": 99,
+    "track_c": 450,
+    "track_d": 1000
+  },
+  "total_input_candidates": 1549,
+  "unique_exact_candidates": 1549,
+  "exact_duplicates": 0,
+  "distinct_id_collisions": 0,
+  "eligible_candidate_count": 1549,
+  "split_counts": {
+    "training": 1239,
+    "validation": 154,
+    "test": 156
+  },
+  "excluded_count": 0,
+  "exclusion_reasons": {},
+  "split_seed": 20261103,
+  "important": "Candidate splits only. Not technically approved or training-ready. Synthetic examples remain labelled synthetic."
+}

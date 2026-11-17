@@ -1,0 +1,12 @@
+- [ ] JSONL parses and schema passes
+- [ ] IDs unique; manifest IDs match
+- [ ] Evidence indices valid
+- [ ] Technical claims independently verified
+- [ ] Source terms checked
+- [ ] Synthetic/measured labels accurate
+- [ ] Quantitative claims have reproducible artifacts
+- [ ] Privacy check passes
+- [ ] Near-duplicates reviewed
+- [ ] Reviewer notes complete
+- [ ] Only approved records split
+- [ ] Split leakage checked

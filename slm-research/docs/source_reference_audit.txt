@@ -1,0 +1,110 @@
+Records scanned: 100
+Distinct references: 27
+
+Count: 6
+Record IDs: PERF-0045, PERF-0086, PERF-0087, PERF-0090, PERF-0092, PERF-0095
+URL: https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+
+Count: 1
+Record IDs: PERF-0040
+URL: https://docs.djangoproject.com/en/5.2/ref/databases/
+
+Count: 8
+Record IDs: PERF-0026, PERF-0027, PERF-0032, PERF-0034, PERF-0038, PERF-0039, PERF-0069, PERF-0070
+URL: https://docs.djangoproject.com/en/5.2/ref/models/querysets/
+
+Count: 1
+Record IDs: PERF-0041
+URL: https://docs.djangoproject.com/en/5.2/topics/db/aggregation/
+
+Count: 9
+Record IDs: PERF-0029, PERF-0031, PERF-0035, PERF-0043, PERF-0058, PERF-0071, PERF-0073, PERF-0079, PERF-0084
+URL: https://docs.djangoproject.com/en/5.2/topics/db/optimization/
+
+Count: 1
+Record IDs: PERF-0036
+URL: https://docs.djangoproject.com/en/5.2/topics/db/transactions/
+
+Count: 2
+Record IDs: PERF-0044, PERF-0094
+URL: https://docs.djangoproject.com/en/5.2/topics/migrations/
+
+Count: 3
+Record IDs: PERF-0033, PERF-0042, PERF-0072
+URL: https://docs.djangoproject.com/en/5.2/topics/pagination/
+
+Count: 7
+Record IDs: PERF-0028, PERF-0030, PERF-0037, PERF-0052, PERF-0077, PERF-0088, PERF-0093
+URL: https://docs.djangoproject.com/en/5.2/topics/performance/
+
+Count: 1
+Record IDs: PERF-0089
+URL: https://docs.docker.com/engine/containers/resource_constraints/
+
+Count: 2
+Record IDs: PERF-0009, PERF-0068
+URL: https://docs.python.org/3/howto/functional.html
+
+Count: 2
+Record IDs: PERF-0002, PERF-0063
+URL: https://docs.python.org/3/library/collections.html
+
+Count: 3
+Record IDs: PERF-0006, PERF-0023, PERF-0067
+URL: https://docs.python.org/3/library/functions.html#min
+
+Count: 1
+Record IDs: PERF-0005
+URL: https://docs.python.org/3/library/functions.html#sorted
+
+Count: 5
+Record IDs: PERF-0008, PERF-0013, PERF-0019, PERF-0065, PERF-0080
+URL: https://docs.python.org/3/library/functools.html
+
+Count: 11
+Record IDs: PERF-0010, PERF-0015, PERF-0017, PERF-0022, PERF-0046, PERF-0054, PERF-0059, PERF-0066, PERF-0076, PERF-0081, PERF-0083
+URL: https://docs.python.org/3/library/profile.html
+
+Count: 1
+Record IDs: PERF-0053
+URL: https://docs.python.org/3/library/statistics.html
+
+Count: 4
+Record IDs: PERF-0004, PERF-0012, PERF-0025, PERF-0062
+URL: https://docs.python.org/3/library/stdtypes.html
+
+Count: 1
+Record IDs: PERF-0020
+URL: https://docs.python.org/3/library/stdtypes.html#set
+
+Count: 2
+Record IDs: PERF-0024, PERF-0075
+URL: https://docs.python.org/3/library/threading.html
+
+Count: 1
+Record IDs: PERF-0048
+URL: https://docs.python.org/3/library/time.html
+
+Count: 8
+Record IDs: PERF-0016, PERF-0049, PERF-0050, PERF-0051, PERF-0055, PERF-0056, PERF-0082, PERF-0085
+URL: https://docs.python.org/3/library/timeit.html
+
+Count: 4
+Record IDs: PERF-0018, PERF-0047, PERF-0060, PERF-0078
+URL: https://docs.python.org/3/library/tracemalloc.html
+
+Count: 3
+Record IDs: PERF-0003, PERF-0021, PERF-0064
+URL: https://docs.python.org/3/tutorial/inputoutput.html
+
+Count: 6
+Record IDs: PERF-0091, PERF-0096, PERF-0097, PERF-0098, PERF-0099, PERF-0100
+URL: https://owasp.org/www-project-top-ten/
+
+Count: 1
+Record IDs: PERF-0057
+URL: https://pyperf.readthedocs.io/
+
+Count: 6
+Record IDs: PERF-0001, PERF-0007, PERF-0011, PERF-0014, PERF-0061, PERF-0074
+URL: https://wiki.python.org/moin/TimeComplexity
