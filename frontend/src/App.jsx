@@ -1,6 +1,7 @@
+
 import { useEffect, useRef, useState } from "react";
 import {
-  Activity, BookOpen, Bot, ChevronDown, Code2, Copy, GraduationCap,
+  Activity, BookOpen, Bot, ChevronDown, Code2, Copy, Download, GraduationCap,
   Menu, MessageSquare, Moon, Plus, Send, Sparkles, Sun, Trash2, X
 } from "lucide-react";
 
@@ -265,6 +266,56 @@ export default function App() {
     }
   }
 
+  async function downloadReport(answer, userContent) {
+    try {
+      setError("");
+
+      const response = await fetch("/api/reports/pdf/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          title: "StudentCode AI Analysis Report",
+          data: {
+            status: "success",
+            summary: answer,
+            code: userContent || "No question or code provided"
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(
+          errorData.message ||
+          errorData.detail ||
+          `PDF generation failed: HTTP ${response.status}`
+        );
+      }
+
+      const pdfBlob = await response.blob();
+
+      if (pdfBlob.type !== "application/pdf") {
+        throw new Error("The server did not return a valid PDF file.");
+      }
+
+      const pdfUrl = window.URL.createObjectURL(pdfBlob);
+      const link = document.createElement("a");
+
+      link.href = pdfUrl;
+      link.download = "StudentCode_AI_Report.pdf";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.URL.revokeObjectURL(pdfUrl);
+    } catch (downloadError) {
+      setError(downloadError.message || "Could not download the report.");
+    }
+  }
+
   return (
     <div className={`app ${dark ? "dark" : "light"}`}>
       <aside className={`sidebar ${mobile ? "open" : ""}`}>
@@ -336,7 +387,7 @@ export default function App() {
                 <small>{activeChat.messages.filter((item) => item.role === "user").length} messages</small>
               </div>
 
-              {activeChat.messages.map((item) => (
+              {activeChat.messages.map((item, index) => (
                 <div className={`message ${item.role}`} key={item.id}>
                   {item.role === "assistant" && <div className="bot"><Bot size={17} /></div>}
                   <div className="bubble">
@@ -345,7 +396,29 @@ export default function App() {
                     ) : (
                       <>
                         <Answer text={item.content} />
-                        <button className="copy" onClick={() => copyAnswer(item.content)}><Copy size={13} /> Copy</button>
+
+                        {!item.pending && item.content && (
+                          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                            <button
+                              className="copy"
+                              onClick={() => copyAnswer(item.content)}
+                            >
+                              <Copy size={13} /> Copy
+                            </button>
+
+                            <button
+                              className="copy"
+                              onClick={() =>
+                                downloadReport(
+                                  item.content,
+                                  activeChat.messages[index - 1]?.content || ""
+                                )
+                              }
+                            >
+                              <Download size={13} /> Download PDF Report
+                            </button>
+                          </div>
+                        )}
                       </>
                     )}
                   </div>
